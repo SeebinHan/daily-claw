@@ -1,0 +1,28 @@
+# Daily Claw 加班规则配置
+# 复制此文件为 rules.yaml 并修改
+
+overtime:
+  workday_end: "18:30"          # 正常下班时间（加班起算）
+  paid_start: "19:30"           # 有薪加班起算时间
+  weekend_all_paid: true        # 周末全部算有薪
+  holiday_all_paid: true        # 节假日全部算有薪
+
+# 飞书多维表格配置
+bitable:
+  url: "https://你的飞书多维表格链接"
+  tables:
+    clock_in: "打卡记录"         # 表1名称
+    fragments: "碎片记录"        # 表2名称
+    summary: "汇总统计"          # 表3名称
+
+# 定时任务
+cron:
+  weekly_report:
+    schedule: "0 20 * * 5"      # 每周五 20:00
+  monthly_report:
+    schedule: "0 20 L * *"      # 每月最后一天 20:00
+
+# 日报推送
+report:
+  push_to_doc: true             # 生成飞书文档
+  push_to_bitable: true         # 写入多维表格

@@ -1,0 +1,13 @@
+{
+  "name": "weekly-report",
+  "displayName": "周报生成",
+  "description": "汇总本周打卡记录和日报，生成周报",
+  "version": "0.1.0",
+  "cron": "0 20 * * 5",
+  "tools": [
+    "feishu_bitable_search_records",
+    "feishu_bitable_create_record",
+    "feishu_docx_create",
+    "feishu_docx_append_blocks"
+  ]
+}

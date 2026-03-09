@@ -1,0 +1,13 @@
+{
+  "name": "clock-in",
+  "displayName": "打卡/补卡",
+  "description": "记录下班时间，计算加班时长，区分有薪/无薪",
+  "version": "0.1.0",
+  "triggers": ["打卡", "下班", "走了", "补卡"],
+  "tools": [
+    "feishu_bitable_create_record",
+    "feishu_bitable_update_record",
+    "feishu_bitable_search_records",
+    "feishu_bitable_list_records"
+  ]
+}

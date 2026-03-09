@@ -1,0 +1,13 @@
+# OpenClaw 配置模板
+# 复制此文件为 openclaw.yaml 并填入你的凭证
+
+agent:
+  model: "anthropic/claude-sonnet-4-6"   # 日常用 Sonnet 省钱
+
+channels:
+  feishu:
+    enabled: true
+    accounts:
+      - id: "default"
+        appId: "你的飞书 App ID"
+        appSecret: "你的飞书 App Secret"

@@ -1,0 +1,13 @@
+{
+  "name": "monthly-report",
+  "displayName": "月报生成",
+  "description": "汇总本月打卡记录，生成月报",
+  "version": "0.1.0",
+  "cron": "0 20 L * *",
+  "tools": [
+    "feishu_bitable_search_records",
+    "feishu_bitable_create_record",
+    "feishu_docx_create",
+    "feishu_docx_append_blocks"
+  ]
+}

@@ -1,0 +1,7 @@
+node_modules/
+config/rules.yaml
+config/openclaw.yaml
+.env
+*.log
+.DS_Store
+Thumbs.db

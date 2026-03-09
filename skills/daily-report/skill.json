@@ -1,0 +1,12 @@
+{
+  "name": "daily-report",
+  "displayName": "日报生成",
+  "description": "汇总碎片记录，AI 润色生成日报，写入飞书文档和多维表格",
+  "version": "0.1.0",
+  "tools": [
+    "feishu_bitable_search_records",
+    "feishu_bitable_update_record",
+    "feishu_docx_create",
+    "feishu_docx_append_blocks"
+  ]
+}
