@@ -52,7 +52,7 @@ function normalizeConfig(config, projectRoot, sourcePath) {
     timezoneOffsetMinutes,
     dataDir: resolveFromRoot(projectRoot, config.dataDir || "data"),
     outputDir: resolveFromRoot(projectRoot, config.outputDir || "reports"),
-    capturePlainMessages: config.capturePlainMessages !== false,
+    capturePlainMessages: config.capturePlainMessages === true,
     report: {
       title: config.report?.title || "日报",
       includeCommits: config.report?.includeCommits !== false,

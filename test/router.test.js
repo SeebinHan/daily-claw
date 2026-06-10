@@ -12,7 +12,7 @@ const config = {
   timezoneOffsetMinutes: 480,
   dataDir: path.join(tmp, "data"),
   outputDir: path.join(tmp, "reports"),
-  capturePlainMessages: true,
+  capturePlainMessages: false,
   report: {
     title: "日报",
     includeCommits: false,
@@ -25,25 +25,31 @@ const config = {
   }
 };
 
-assert.equal(reply("你好呀"), "你好。");
-assert.equal(reply("你是谁"), "我是工位书记官。\n帮你记日报。");
-assert.equal(reply("你能做什么"), "班味翻译官。\n日报搭子。\n下班代笔人。\n工位书记官。");
-assert.equal(reply("你是哪个大模型"), "现在用 gpt-5.5。");
+assert.equal(reply("你好呀"), "");
+assert.equal(reply("你是谁"), "");
+assert.equal(reply("你能做什么"), "");
+assert.equal(reply("你是哪个大模型"), "");
 assert.equal(reply("记一下 修了登录页 bug"), "记了");
-assert.equal(reply("修了登录页 bug"), "记了");
+assert.equal(reply("修了登录页 bug"), "");
+assert.equal(
+  handleMessage(config, {
+    text: "查git记录看我今天截至到现在做了什么工作？",
+    user: "u1",
+    group: "g1",
+    source: "test",
+    date: "2026-06-09"
+  }).reply,
+  ""
+);
 
 const report = reply("日报");
 assert.match(report, /^日期：\d{1,2}月\d{1,2}日/);
 assert.match(report, /修了登录页 bug/);
 assert.match(reply("收工"), /^日期：\d{1,2}月\d{1,2}日/);
-assert.match(reply("能通过git记录帮我写一下今天的日报吗？"), /^日期：\d{1,2}月\d{1,2}日/);
+assert.equal(reply("能通过git记录帮我写一下今天的日报吗？"), "");
 assert.match(replyAs("日报", "u2", "g2"), /修了登录页 bug/);
 
 const shortReplies = [
-  reply("你好呀"),
-  reply("你是谁"),
-  reply("你能做什么"),
-  reply("你是哪个大模型"),
   reply("记一下 又改了按钮")
 ];
 

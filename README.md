@@ -2,7 +2,7 @@
 
 一个接在微信 ClawBot 后面的日报搭子。
 
-白天你在微信群里随手发工作碎片，晚上它读取工作记录和 Git 提交历史，按公司格式生成日报。目标很简单：少问、少废话、少编造，下班时把今天讲清楚。
+白天你在微信群里明确让它记工作碎片，晚上它读取工作记录和 Git 提交历史，按公司格式生成日报。目标很简单：少问、少废话、少编造，下班时把今天讲清楚。
 
 <p align="center">
   <img src="docs/assets/avatars/workstation-secretary.jpg" width="210" alt="工位书记官头像">
@@ -19,15 +19,15 @@ Daily Claw 的角色可以是这几个：
 - 下班代笔人
 - 工位书记官
 
-它不是聊天型人格陪伴，也不负责把一句“修了点东西”扩写成年度总结。它更像一个安静的工位书记员：你说一句，它记一句；你说下班，它交稿。
+它不是聊天型人格陪伴，也不负责把一句“修了点东西”扩写成年度总结。它更像一个安静的工位书记员：你明确让它记，它就记；你说下班，它交稿。
 
 ## 微信里怎么用
 
 ```text
-我：修了登录页接口文档
+我：记一下 修了登录页接口文档
 它：记了
 
-我：对接供应商，确认透镜换货
+我：记一下 对接供应商，确认透镜换货
 它：记了
 
 我：能通过 git 记录帮我写一下今天的日报吗？
@@ -51,16 +51,16 @@ Daily Claw 的角色可以是这几个：
 
 ## 当前能力
 
-- 接入微信 ClawBot，在群聊里记录工作碎片。
-- 简单问候、身份、能力、模型问题走快速回复，不等大模型长篇发挥。
-- 支持“日报”“下班”“打卡”“收工”等触发词。
+- 接入微信 ClawBot，提供 Daily Claw 工具给模型调用。
+- 普通聊天不走本地关键词抢答，由模型按上下文回复。
+- 支持明确的“记一下 xxx”“日报”“下班”“打卡”“收工”工作流。
 - 读取一个或多个 Git 仓库的当天提交记录。
 - 按作者时间过滤 commit，减少 rebase 或批量提交带来的误判。
 - 结合 Git 提交和用户碎片生成公司日报。
 - 周一到周四输出“明日工作”，周五输出“下周工作”。
 - “今日完成”默认压成 2-3 条，计划默认压成 2 条。
 - 报告保存到 `reports/YYYY-MM-DD.md`。
-- OpenClaw 插件会注入当前北京时间，避免“今天/昨天”理解错位。
+- OpenClaw 插件会注入当前北京时间，并暴露 `daily_claw` 工具。
 
 ## 日报格式
 
@@ -141,7 +141,7 @@ node src/cli.js handle --text "记一个 修了登录页接口文档" --user sib
 生成今日日报：
 
 ```bash
-node src/cli.js handle --text "能通过 git 记录帮我写一下今天的日报吗？" --user sibyl --group 公司日报群
+node src/cli.js handle --text "日报" --user sibyl --group 公司日报群
 ```
 
 直接指定日期：
@@ -216,13 +216,13 @@ openclaw gateway restart
         "primary": "openai/gpt-5.5",
         "fallbacks": ["dashscope/qwen-plus"]
       },
-      "thinkingDefault": "off",
+      "thinkingDefault": "xhigh",
       "models": {
         "openai/gpt-5.5": {
           "alias": "gpt55",
           "params": {
-            "thinking": "off",
-            "reasoningEffort": "minimal"
+            "thinking": "xhigh",
+            "reasoningEffort": "xhigh"
           }
         }
       }

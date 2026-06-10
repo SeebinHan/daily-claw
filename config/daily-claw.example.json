@@ -4,7 +4,7 @@
   "timezoneOffsetMinutes": 480,
   "dataDir": "data",
   "outputDir": "reports",
-  "capturePlainMessages": true,
+  "capturePlainMessages": false,
   "report": {
     "title": "日报",
     "includeCommits": true,
