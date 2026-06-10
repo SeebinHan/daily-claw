@@ -1,73 +1,66 @@
 # Daily Claw
 
-微信群日报助手：从 ClawBot 工作碎片和 Git 提交历史生成公司日报。
+一个接在微信 ClawBot 后面的日报搭子。
 
-这个项目从早期飞书 demo 转向微信/ClawBot 场景。目标很朴素：白天随手把工作内容发给 ClawBot，下班时让它按公司格式整理日报，并尽量少废话。
+白天你在微信群里随手发工作碎片，晚上它读取工作记录和 Git 提交历史，按公司格式生成日报。目标很简单：少问、少废话、少编造，下班时把今天讲清楚。
+
+<p align="center">
+  <img src="docs/assets/avatars/workstation-secretary.jpg" width="210" alt="工位书记官头像">
+  <img src="docs/assets/avatars/deadline-reminder.jpg" width="210" alt="再催你来头像">
+  <img src="docs/assets/avatars/office-standup.jpg" width="210" alt="工位围观头像">
+</p>
+
+## 它是谁
+
+Daily Claw 的角色可以是这几个：
+
+- 班味翻译官
+- 日报搭子
+- 下班代笔人
+- 工位书记官
+
+它不是聊天型人格陪伴，也不负责把一句“修了点东西”扩写成年度总结。它更像一个安静的工位书记员：你说一句，它记一句；你说下班，它交稿。
+
+## 微信里怎么用
+
+```text
+我：修了登录页接口文档
+它：记了
+
+我：对接供应商，确认透镜换货
+它：记了
+
+我：能通过 git 记录帮我写一下今天的日报吗？
+它：
+日期：6月10日
+1、今日完成：
+……
+```
+
+普通回复尽量短：
+
+```text
+1
+111
+收到
+好的
+记了
+```
+
+只有生成日报时才输出完整内容。
 
 ## 当前能力
 
-- 微信/ClawBot 短消息路由：你好、你是谁、日报、下班、记一下。
-- 普通工作内容自动记为碎片，只回复 `记了`。
-- 从一个或多个 Git 仓库读取当天提交。
-- 按作者时间过滤 Git commit，避免 rebase/批量提交把昨天工作算到今天。
-- 周一到周四输出 `明日工作`，周五输出 `下周工作`。
-- 每日 `今日完成` 优先压成 2-3 条，计划压成 2 条。
-- 本地生成并归档到 `reports/YYYY-MM-DD.md`。
-- OpenClaw 插件通过 `reply_dispatch` 快速拦截，减少简单回复等待模型的时间。
-- `before_prompt_build` 动态注入当前北京时间。
-
-## 快速开始
-
-初始化配置：
-
-```bash
-npm run start -- init
-```
-
-编辑 `config/daily-claw.json`，把 `git.repos[].path` 改成你的项目路径：
-
-```json
-{
-  "git": {
-    "repos": [
-      {
-        "id": "topsky-robot",
-        "name": "topsky-robot",
-        "path": "E:\\work\\topsky-robot",
-        "authors": []
-      }
-    ]
-  }
-}
-```
-
-`config/daily-claw.json`、`data/`、`reports/` 都是本地文件，默认不会提交。
-
-## CLI 用法
-
-记录碎片：
-
-```bash
-node src/cli.js handle --text "记一下 修了登录页 bug" --user sibyl --group 公司日报群
-```
-
-生成日报：
-
-```bash
-node src/cli.js handle --text "能通过git记录帮我写一下今天的日报吗？" --user sibyl --group 公司日报群
-```
-
-直接指定日期：
-
-```bash
-node src/cli.js generate --date 2026-06-10 --write false
-```
-
-查看 Git 采集结果：
-
-```bash
-node src/cli.js commits --date today
-```
+- 接入微信 ClawBot，在群聊里记录工作碎片。
+- 简单问候、身份、能力、模型问题走快速回复，不等大模型长篇发挥。
+- 支持“日报”“下班”“打卡”“收工”等触发词。
+- 读取一个或多个 Git 仓库的当天提交记录。
+- 按作者时间过滤 commit，减少 rebase 或批量提交带来的误判。
+- 结合 Git 提交和用户碎片生成公司日报。
+- 周一到周四输出“明日工作”，周五输出“下周工作”。
+- “今日完成”默认压成 2-3 条，计划默认压成 2 条。
+- 报告保存到 `reports/YYYY-MM-DD.md`。
+- OpenClaw 插件会注入当前北京时间，避免“今天/昨天”理解错位。
 
 ## 日报格式
 
@@ -105,7 +98,71 @@ node src/cli.js commits --date today
 无
 ```
 
-## OpenClaw/微信接入
+## 快速开始
+
+初始化本地配置：
+
+```bash
+npm run start -- init
+```
+
+编辑 `config/daily-claw.json`，把 Git 仓库路径改成你的项目：
+
+```json
+{
+  "git": {
+    "repos": [
+      {
+        "id": "topsky-robot",
+        "name": "topsky-robot",
+        "path": "E:\\work\\topsky-robot",
+        "authors": []
+      }
+    ]
+  }
+}
+```
+
+这些文件默认不提交：
+
+- `config/daily-claw.json`
+- `data/`
+- `reports/`
+- `tmp/`
+
+## CLI 用法
+
+记录一条工作碎片：
+
+```bash
+node src/cli.js handle --text "记一个 修了登录页接口文档" --user sibyl --group 公司日报群
+```
+
+生成今日日报：
+
+```bash
+node src/cli.js handle --text "能通过 git 记录帮我写一下今天的日报吗？" --user sibyl --group 公司日报群
+```
+
+直接指定日期：
+
+```bash
+node src/cli.js generate --date 2026-06-10 --write false
+```
+
+查看 Git 采集结果：
+
+```bash
+node src/cli.js commits --date today
+```
+
+查看已记录碎片：
+
+```bash
+node src/cli.js fragments --date today
+```
+
+## OpenClaw / 微信接入
 
 1. 安装或启用 OpenClaw 的 `openclaw-weixin` channel。
 2. 把 `extensions/daily-claw` 复制或链接到 `~/.openclaw/extensions/daily-claw`。
@@ -147,9 +204,9 @@ npm run weixin:login
 openclaw gateway restart
 ```
 
-## 推荐 OpenClaw 模型配置
+## 推荐模型配置
 
-本仓库不保存 API key。下面只展示结构，密钥请放在本机 `~/.openclaw/openclaw.json` 或环境变量里。
+仓库不保存 API key。密钥请放在本机 OpenClaw 配置或环境变量里。
 
 ```json
 {
@@ -183,12 +240,6 @@ openclaw gateway restart
             "name": "GPT-5.5",
             "reasoning": true,
             "input": ["text", "image"],
-            "cost": {
-              "input": 0,
-              "output": 0,
-              "cacheRead": 0,
-              "cacheWrite": 0
-            },
             "contextWindow": 1000000,
             "maxTokens": 128000,
             "compat": {
@@ -202,25 +253,6 @@ openclaw gateway restart
 }
 ```
 
-## 角色约束
-
-Bot 角色只使用这几个名字：
-
-- 班味翻译官
-- 日报搭子
-- 下班代笔人
-- 工位书记官
-
-除日报正文外，每句话尽量不超过 20 个汉字。常见短回复可以是：
-
-```text
-1
-111
-收到
-好的
-记了
-```
-
 ## 项目结构
 
 ```text
@@ -228,6 +260,9 @@ daily-claw/
 ├── config/
 │   ├── daily-claw.example.json
 │   └── SOUL.md
+├── docs/
+│   └── assets/
+│       └── avatars/
 ├── extensions/
 │   └── daily-claw/
 │       ├── index.ts
