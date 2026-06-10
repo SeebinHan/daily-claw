@@ -1,0 +1,25 @@
+{
+  "botName": "ClawBot",
+  "timezone": "Asia/Shanghai",
+  "timezoneOffsetMinutes": 480,
+  "dataDir": "data",
+  "outputDir": "reports",
+  "capturePlainMessages": true,
+  "report": {
+    "title": "日报",
+    "includeCommits": true,
+    "includeFragments": true,
+    "maxItemsPerSection": 3
+  },
+  "git": {
+    "includeMergeCommits": false,
+    "repos": [
+      {
+        "id": "daily-claw",
+        "name": "Daily Claw",
+        "path": ".",
+        "authors": []
+      }
+    ]
+  }
+}

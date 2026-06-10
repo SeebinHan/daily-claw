@@ -1,4 +1,8 @@
 node_modules/
+data/
+reports/
+tmp/
+config/daily-claw.json
 config/rules.yaml
 config/openclaw.yaml
 .env

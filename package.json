@@ -1,0 +1,21 @@
+{
+  "name": "daily-claw",
+  "version": "0.2.0",
+  "description": "Generate WeChat-friendly daily reports from Git history and ClawBot work fragments.",
+  "type": "module",
+  "bin": {
+    "daily-claw": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "smoke": "node src/cli.js smoke",
+    "test": "node test/router.test.js",
+    "record": "node src/cli.js record",
+    "generate": "node src/cli.js generate",
+    "weixin:login": "node scripts/weixin-login.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
